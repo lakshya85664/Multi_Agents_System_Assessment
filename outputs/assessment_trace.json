@@ -1,0 +1,178 @@
+[
+    {
+        "sender": "Coordinator",
+        "receiver": "TechnicalReviewer",
+        "task": "delegate_technical_review",
+        "payload": {
+            "criteria": [
+                "C1",
+                "C2",
+                "C3"
+            ]
+        }
+    },
+    {
+        "sender": "TechnicalReviewer",
+        "receiver": "Coordinator",
+        "task": "technical_review_complete",
+        "payload": {
+            "findings": [
+                {
+                    "criterion": "C1",
+                    "passed": true,
+                    "evidence": "Function definitions detected.",
+                    "reviewer": "TechnicalReviewer"
+                },
+                {
+                    "criterion": "C2",
+                    "passed": false,
+                    "evidence": "Validation-related logic detected.",
+                    "reviewer": "TechnicalReviewer"
+                },
+                {
+                    "criterion": "C3",
+                    "passed": true,
+                    "evidence": "Exception handling detected.",
+                    "reviewer": "TechnicalReviewer"
+                }
+            ]
+        }
+    },
+    {
+        "sender": "Coordinator",
+        "receiver": "QualityReviewer",
+        "task": "delegate_quality_review",
+        "payload": {
+            "criteria": [
+                "C1",
+                "C2",
+                "C3"
+            ]
+        }
+    },
+    {
+        "sender": "QualityReviewer",
+        "receiver": "Coordinator",
+        "task": "quality_review_complete",
+        "payload": {
+            "findings": [
+                {
+                    "criterion": "C1",
+                    "passed": true,
+                    "evidence": "Readable function structure observed.",
+                    "reviewer": "QualityReviewer"
+                },
+                {
+                    "criterion": "C2",
+                    "passed": true,
+                    "evidence": "Documentation string detected.",
+                    "reviewer": "QualityReviewer"
+                },
+                {
+                    "criterion": "C3",
+                    "passed": true,
+                    "evidence": "Quality structure heuristic passed.",
+                    "reviewer": "QualityReviewer"
+                }
+            ]
+        }
+    },
+    {
+        "sender": "Coordinator",
+        "receiver": "FinalAssessor",
+        "task": "handoff_resolved_case",
+        "payload": {
+            "resolved_findings": [
+                {
+                    "criterion": "C1",
+                    "passed": true,
+                    "evidence": "Function definitions detected.",
+                    "reviewer": "TechnicalReviewer"
+                },
+                {
+                    "criterion": "C2",
+                    "passed": true,
+                    "evidence": "Documentation string detected.",
+                    "reviewer": "QualityReviewer"
+                },
+                {
+                    "criterion": "C3",
+                    "passed": true,
+                    "evidence": "Exception handling detected.",
+                    "reviewer": "TechnicalReviewer"
+                }
+            ],
+            "conflicts": [
+                {
+                    "criterion": "C2",
+                    "rule": "Evidence-first; prefer explicit positive evidence.",
+                    "findings": [
+                        {
+                            "criterion": "C2",
+                            "passed": false,
+                            "evidence": "Validation-related logic detected.",
+                            "reviewer": "TechnicalReviewer"
+                        },
+                        {
+                            "criterion": "C2",
+                            "passed": true,
+                            "evidence": "Documentation string detected.",
+                            "reviewer": "QualityReviewer"
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "sender": "FinalAssessor",
+        "receiver": "Learner",
+        "task": "final_assessment",
+        "payload": {
+            "status": "completed",
+            "score": 100,
+            "resolved_findings": [
+                {
+                    "criterion": "C1",
+                    "passed": true,
+                    "evidence": "Function definitions detected.",
+                    "reviewer": "TechnicalReviewer"
+                },
+                {
+                    "criterion": "C2",
+                    "passed": true,
+                    "evidence": "Documentation string detected.",
+                    "reviewer": "QualityReviewer"
+                },
+                {
+                    "criterion": "C3",
+                    "passed": true,
+                    "evidence": "Exception handling detected.",
+                    "reviewer": "TechnicalReviewer"
+                }
+            ],
+            "conflicts": [
+                {
+                    "criterion": "C2",
+                    "rule": "Evidence-first; prefer explicit positive evidence.",
+                    "findings": [
+                        {
+                            "criterion": "C2",
+                            "passed": false,
+                            "evidence": "Validation-related logic detected.",
+                            "reviewer": "TechnicalReviewer"
+                        },
+                        {
+                            "criterion": "C2",
+                            "passed": true,
+                            "evidence": "Documentation string detected.",
+                            "reviewer": "QualityReviewer"
+                        }
+                    ]
+                }
+            ],
+            "improvements": [],
+            "rationale": "Score is calculated as the percentage of resolved criteria that passed."
+        }
+    }
+]

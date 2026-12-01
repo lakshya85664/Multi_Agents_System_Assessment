@@ -1,0 +1,46 @@
+{
+    "status": "completed",
+    "score": 100,
+    "resolved_findings": [
+        {
+            "criterion": "C1",
+            "passed": true,
+            "evidence": "Function definitions detected.",
+            "reviewer": "TechnicalReviewer"
+        },
+        {
+            "criterion": "C2",
+            "passed": true,
+            "evidence": "Documentation string detected.",
+            "reviewer": "QualityReviewer"
+        },
+        {
+            "criterion": "C3",
+            "passed": true,
+            "evidence": "Exception handling detected.",
+            "reviewer": "TechnicalReviewer"
+        }
+    ],
+    "conflicts": [
+        {
+            "criterion": "C2",
+            "rule": "Evidence-first; prefer explicit positive evidence.",
+            "findings": [
+                {
+                    "criterion": "C2",
+                    "passed": false,
+                    "evidence": "Validation-related logic detected.",
+                    "reviewer": "TechnicalReviewer"
+                },
+                {
+                    "criterion": "C2",
+                    "passed": true,
+                    "evidence": "Documentation string detected.",
+                    "reviewer": "QualityReviewer"
+                }
+            ]
+        }
+    ],
+    "improvements": [],
+    "rationale": "Score is calculated as the percentage of resolved criteria that passed."
+}
